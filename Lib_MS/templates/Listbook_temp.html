@@ -1,0 +1,253 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+    .book-list {
+        background: white;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px #00000010;
+        margin-top: 25px;
+        overflow-x: auto;
+    }
+
+    .list-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+        margin-bottom: 25px;
+    }
+
+    .list-header h2 {
+        color: #101e36;
+        margin-bottom: 8px;
+    }
+
+    .list-header p {
+        color: #64748b;
+    }
+
+    .book-list table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .book-list th {
+        background: #101e36;
+        color: white;
+        padding: 15px;
+        text-align: left;
+    }
+
+    .book-list td {
+        padding: 15px;
+        border-bottom: 1px solid #e2e8f0;
+    }
+
+    .book-list tr:hover {
+        background: #f0f5fb;
+    }
+
+    .add-btn,
+    .edit-btn {
+        display: inline-block;
+        background: #2563eb;
+        color: white;
+        padding: 9px 15px;
+        border-radius: 6px;
+        text-decoration: none;
+        white-space: nowrap;
+    }
+
+    .delete-btn {
+        background: #dc2626;
+        color: white;
+        padding: 9px 15px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        white-space: nowrap;
+    }
+
+    .book-list td form {
+        margin: 0;
+    }
+
+    .total-books {
+        color: #64748b;
+        margin-top: 20px;
+    }
+
+    .update-box {
+        background: white;
+        padding: 25px;
+        border-radius: 12px;
+        margin-top: 25px;
+    }
+
+    .update-box h3 {
+        color: #101e36;
+        margin-bottom: 20px;
+    }
+
+    .update-box input {
+        padding: 12px;
+        border: 1px solid #cbd5e1;
+        border-radius: 7px;
+        margin: 10px 0;
+    }
+
+    .find-btn {
+        background: #2563eb;
+        color: white;
+        padding: 12px 20px;
+        border: none;
+        border-radius: 7px;
+        cursor: pointer;
+    }
+</style>
+
+<div class="book-list">
+
+    <div class="list-header">
+
+        <div>
+            <h2>
+                <i class="fa-solid fa-book-open"></i>
+                Library Books
+            </h2>
+
+            <p>Explore your library collection.</p>
+        </div>
+
+        {% if request.user.is_superuser %}
+
+        <a href="/addbook_home/" class="add-btn">
+            + Add Book
+        </a>
+
+        {% endif %}
+
+    </div>
+
+    <table>
+
+        <tr>
+            <th>S.No.</th>
+            <th>Book ID</th>
+            <th>Book Name</th>
+            <th>Author Name</th>
+            <th>Price (₹)</th>
+            <th>Copies</th>
+
+            {% if request.user.is_superuser %}
+            <th>Edit</th>
+            <th>Delete</th>
+            {% endif %}
+        </tr>
+
+        {% for b in qs %}
+
+        <tr>
+
+            <td>{{ forloop.counter }}</td>
+
+            <td>{{ b.id }}</td>
+
+            <td>{{ b.bname }}</td>
+
+            <td>{{ b.aname }}</td>
+
+            <td>{{ b.price }}</td>
+
+            <td>{{ b.copies }}</td>
+
+            {% if request.user.is_superuser %}
+
+            <td>
+                <a href="/editbookhome/{{ b.id }}/" class="edit-btn">
+
+                    <i class="fa-solid fa-pen-to-square"></i>
+                    Edit
+
+                </a>
+            </td>
+
+            <td>
+
+                <form action="{% url 'deletebook' b.id %}" method="POST">
+
+                    {% csrf_token %}
+
+                    <button type="submit" class="delete-btn"
+                        onclick="return confirm('Are you sure you want to delete this book?')">
+
+                        <i class="fa-solid fa-trash"></i>
+                        Delete
+
+                    </button>
+
+                </form>
+
+            </td>
+
+            {% endif %}
+
+        </tr>
+
+        {% empty %}
+
+        <tr>
+            {% if request.user.is_superuser %}
+            <td colspan="8" style="text-align: center;">
+                No books found.
+            </td>
+            {% else %}
+            <td colspan="6" style="text-align: center;">
+                No books found.
+            </td>
+            {% endif %}
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+    <p class="total-books">
+        Showing {{ qs.count }} books
+    </p>
+
+</div>
+
+{% if request.user.is_superuser %}
+
+{% if update_mode %}
+
+<div class="update-box">
+
+    <h3>Update Book by ID</h3>
+
+    <form action="/updatebook_home/" method="POST">
+
+        {% csrf_token %}
+
+        <label>Enter Book ID:</label>
+
+        <input type="number" name="id" placeholder="Enter ID" min="1" required>
+
+        <button type="submit" class="find-btn">
+            Find Book
+        </button>
+
+    </form>
+
+</div>
+
+{% endif %}
+
+{% endif %}
+
+{% endblock %}

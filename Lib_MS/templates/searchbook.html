@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+    .search-box {
+        max-width: 650px;
+        background: white;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px #00000010;
+        margin: 25px auto;
+    }
+
+    .search-box h2 {
+        color: #101e36;
+        margin-bottom: 10px;
+    }
+
+    .search-box p {
+        color: #64748b;
+        margin-bottom: 25px;
+    }
+
+    .search-box label {
+        display: block;
+        font-weight: bold;
+        margin-bottom: 8px;
+    }
+
+    .search-box input {
+        width: 100%;
+        padding: 13px;
+        border: 1px solid #cbd5e1;
+        border-radius: 7px;
+        margin-bottom: 20px;
+        font-size: 15px;
+        box-sizing: border-box;
+    }
+
+    .search-btn {
+        background: #2563eb;
+        color: white;
+        padding: 12px 20px;
+        border: none;
+        border-radius: 7px;
+        cursor: pointer;
+    }
+
+    .show-btn {
+        display: inline-block;
+        background: #e2e8f0;
+        color: #101e36;
+        padding: 12px 20px;
+        border-radius: 7px;
+        text-decoration: none;
+    }
+</style>
+
+<div class="search-box">
+
+    <h2>
+        <i class="fa-solid fa-magnifying-glass"></i>
+        Search Books
+    </h2>
+
+    <p>Find your favourite books in the library collection.</p>
+
+    <form method="GET" action="/searchbook_home/">
+
+        <label>Book Name</label>
+
+        <input type="text" name="bname" placeholder="Enter book name..." value="{{ request.GET.bname }}" required>
+
+        <button type="submit" class="search-btn">
+            Search Book
+        </button>
+
+        <a href="/listbook_home/" class="show-btn">
+            Show All Books
+        </a>
+
+    </form>
+
+</div>
+
+{% endblock %}

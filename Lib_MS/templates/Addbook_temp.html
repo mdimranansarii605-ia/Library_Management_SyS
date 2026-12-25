@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+    .book-form {
+        max-width: 650px;
+        background: white;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px #00000010;
+        margin: 25px auto;
+    }
+
+    .book-form h2 {
+        color: #101e36;
+        margin-bottom: 10px;
+    }
+
+    .book-form p {
+        color: #64748b;
+        margin-bottom: 25px;
+    }
+
+    .book-form label {
+        display: block;
+        font-weight: bold;
+        margin-bottom: 8px;
+    }
+
+    .book-form input {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #cbd5e1;
+        border-radius: 7px;
+        margin-bottom: 20px;
+        font-size: 15px;
+        box-sizing: border-box;
+    }
+
+    .add-btn {
+        background: #2563eb;
+        color: white;
+        padding: 12px 25px;
+        border: none;
+        border-radius: 7px;
+        cursor: pointer;
+    }
+
+    .clear-btn {
+        background: #e2e8f0;
+        color: #101e36;
+        padding: 12px 25px;
+        border: none;
+        border-radius: 7px;
+        cursor: pointer;
+    }
+</style>
+
+<div class="book-form">
+
+    <h2>
+        <i class="fa-solid fa-book-medical"></i>
+        Add New Book
+    </h2>
+
+    <p>Enter book details to expand your library.</p>
+
+    <form action="/add/" method="POST">
+
+        {% csrf_token %}
+
+        <label>Book Name</label>
+        <input type="text" name="bname" placeholder="Enter book name" maxlength="20" required>
+
+        <label>Author Name</label>
+        <input type="text" name="aname" placeholder="Enter author name" maxlength="20" required>
+
+        <label>Price (₹)</label>
+        <input type="number" name="price" placeholder="Enter book price" min="0" step="0.01" required>
+
+        <label>Copies</label>
+        <input type="number" name="copies" placeholder="Enter number of copies" min="0" required>
+
+        <button type="submit" class="add-btn">
+            + Add Book
+        </button>
+
+        <button type="reset" class="clear-btn">
+            Clear
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}
