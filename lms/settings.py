@@ -88,6 +88,12 @@ DATABASES = {
         'PORT': os.environ.get('DB_PORT', '3306'),
     }
 }
+if os.environ.get('DB_HOST', '').endswith('.tidbcloud.com'):
+    DATABASES['default']['OPTIONS'] = {
+        'ssl_ca': str(BASE_DIR / 'tidb-ca.pem'),
+        'ssl_verify_cert': True,
+        'ssl_verify_identity': True,
+    }
 
 
 # Password validation
