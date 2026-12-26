@@ -29,9 +29,8 @@ DEBUG = os.environ.get('DEBUG', 'False') == 'True'
 ALLOWED_HOSTS = [
     'localhost',
     '127.0.0.1',
-    'library-management-system.onrender.com',
+    'library-management-sys-qub0.onrender.com',
 ]
-
 # Application definition
 
 INSTALLED_APPS = [
