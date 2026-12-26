@@ -16,7 +16,16 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
+from django.http import FileResponse
+from django.conf import settings
+
 from Lib_MS.views import *
+
+def service_worker(request):
+    return FileResponse(
+        open(settings.BASE_DIR / "Lib_MS/static/pwa/service-worker.js", "rb"),
+        content_type="application/javascript"
+    )
 
 urlpatterns = [
     path('admin/', admin.site.urls),
@@ -33,5 +42,6 @@ urlpatterns = [
     path('login/',login_view, name='login'),
     path('logout/', logout_view, name='logout'),
     path('signup/', signup_view, name='signup'),
+    path("service-worker.js", service_worker),
 
 ]
